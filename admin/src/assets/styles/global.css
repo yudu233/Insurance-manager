@@ -1,0 +1,403 @@
+/* ============================================================
+   Design Tokens
+   ============================================================ */
+:root {
+  --primary: #2563EB;
+  --primary-light: #EFF6FF;
+  --primary-hover: #1D4ED8;
+  --success: #10B981;
+  --success-light: #ECFDF5;
+  --warning: #F59E0B;
+  --warning-light: #FFFBEB;
+  --danger: #EF4444;
+  --danger-light: #FEF2F2;
+  --info: #6366F1;
+  --info-light: #EEF2FF;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-tertiary: #94A3B8;
+  --text-placeholder: #CBD5E1;
+
+  --bg-page: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --bg-hover: #F8FAFC;
+  --bg-active: #EFF6FF;
+
+  --border: #E2E8F0;
+  --border-light: #F1F5F9;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10), 0 4px 8px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.14), 0 8px 16px rgba(15, 23, 42, 0.08);
+
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 64px;
+  --header-height: 58px;
+
+  --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app { height: 100%; }
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ============================================================
+   Page Layout Tokens
+   ============================================================ */
+.page-wrap { padding: 0; }
+
+.page-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.page-desc {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+/* ============================================================
+   Card Overrides
+   ============================================================ */
+.el-card {
+  border: 1px solid var(--border-light) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: box-shadow var(--transition) !important;
+}
+
+.el-card__header {
+  padding: 14px 20px !important;
+  border-bottom: 1px solid var(--border-light) !important;
+}
+
+.el-card__body {
+  padding: 20px !important;
+}
+
+/* ============================================================
+   Table Overrides
+   ============================================================ */
+.el-table {
+  font-size: 13px !important;
+}
+
+.el-table th.el-table__cell {
+  background: #F8FAFC !important;
+  color: #64748B !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 10px 0 !important;
+}
+
+.el-table td.el-table__cell {
+  border-bottom: 1px solid var(--border-light) !important;
+  padding: 10px 0 !important;
+}
+
+.el-table__body tr:hover > td {
+  background: #F8FBFF !important;
+}
+
+/* Right-fixed column: subtle left shadow */
+.el-table__fixed-right {
+  box-shadow: -4px 0 8px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* ============================================================
+   Button Overrides
+   ============================================================ */
+.el-button {
+  font-weight: 500 !important;
+  border-radius: var(--radius-sm) !important;
+  transition: all var(--transition) !important;
+}
+
+.el-button--primary {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.el-button--primary:hover {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+.el-button--primary:active {
+  transform: translateY(0) !important;
+}
+
+/* Link buttons in table rows */
+.el-button.is-link {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 2px 4px !important;
+  height: auto !important;
+}
+
+/* ============================================================
+   Input / Select Overrides
+   ============================================================ */
+.el-input__wrapper,
+.el-select .el-input__wrapper {
+  border-radius: var(--radius-sm) !important;
+  box-shadow: 0 0 0 1px var(--border) !important;
+  transition: box-shadow var(--transition) !important;
+}
+
+.el-input__wrapper:hover,
+.el-select .el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px #94A3B8 !important;
+}
+
+.el-input__wrapper.is-focus,
+.el-select .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2) !important;
+}
+
+/* ============================================================
+   Tag Overrides
+   ============================================================ */
+.el-tag {
+  font-weight: 500 !important;
+  font-size: 11px !important;
+  padding: 0 9px !important;
+  height: 22px !important;
+  line-height: 20px !important;
+  border-color: transparent !important;
+  letter-spacing: 0.1px;
+}
+
+.el-tag.is-round { border-radius: 999px !important; }
+.el-tag:not(.is-round) { border-radius: 6px !important; }
+
+.el-tag.el-tag--success { background: var(--success-light) !important; color: #059669 !important; }
+.el-tag.el-tag--danger  { background: var(--danger-light)  !important; color: #DC2626 !important; }
+.el-tag.el-tag--warning { background: var(--warning-light) !important; color: #D97706 !important; }
+.el-tag.el-tag--primary { background: var(--primary-light) !important; color: #2563EB !important; }
+.el-tag.el-tag--info    { background: #F1F5F9             !important; color: #475569 !important; }
+
+/* ============================================================
+   Pagination
+   ============================================================ */
+.el-pagination {
+  justify-content: flex-end;
+}
+
+.el-pagination .el-pager li {
+  border-radius: var(--radius-sm) !important;
+  font-weight: 500;
+  min-width: 30px;
+}
+
+.el-pagination .el-pager li.is-active {
+  background: var(--primary) !important;
+}
+
+/* ============================================================
+   Dialog
+   ============================================================ */
+.el-dialog {
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-lg) !important;
+  overflow: hidden;
+  border: 1px solid var(--border) !important;
+}
+
+.el-dialog__header {
+  padding: 20px 24px 18px !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  margin-right: 0 !important;
+  background: #fff !important;
+}
+
+.el-dialog__title {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.1px !important;
+}
+
+.el-dialog__headerbtn {
+  top: 20px !important;
+  right: 20px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 6px !important;
+  transition: background var(--transition) !important;
+}
+
+.el-dialog__headerbtn:hover {
+  background: var(--border-light) !important;
+}
+
+.el-dialog__headerbtn .el-dialog__close {
+  font-size: 14px !important;
+  color: var(--text-tertiary) !important;
+}
+
+.el-dialog__body {
+  padding: 24px !important;
+  background: #fff !important;
+}
+
+.el-dialog__footer {
+  padding: 14px 24px !important;
+  border-top: 1px solid var(--border-light) !important;
+  background: var(--bg-hover) !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+}
+
+.el-dialog__footer .el-button {
+  min-width: 80px !important;
+}
+
+/* ============================================================
+   Form (dialog context)
+   ============================================================ */
+.el-form-item__label {
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  color: var(--text-secondary) !important;
+  line-height: 1.4 !important;
+  padding-top: 2px !important;
+}
+
+.el-form-item {
+  margin-bottom: 18px !important;
+}
+
+.el-form-item:last-child {
+  margin-bottom: 0 !important;
+}
+
+.el-form-item__error {
+  font-size: 12px !important;
+  color: var(--danger) !important;
+  padding-top: 3px !important;
+  line-height: 1.4 !important;
+}
+
+/* Textarea */
+.el-textarea__inner {
+  border-radius: var(--radius-sm) !important;
+  font-size: 13px !important;
+  resize: none !important;
+  transition: box-shadow var(--transition) !important;
+}
+
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2) !important;
+  outline: none !important;
+}
+
+/* ============================================================
+   Breadcrumb
+   ============================================================ */
+.el-breadcrumb__item:last-child .el-breadcrumb__inner {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* ============================================================
+   Page Transition
+   ============================================================ */
+.page-enter-active { transition: opacity 0.16s ease, transform 0.16s ease; }
+.page-leave-active { transition: opacity 0.10s ease; }
+.page-enter-from   { opacity: 0; transform: translateY(8px); }
+.page-leave-to     { opacity: 0; }
+
+/* ============================================================
+   Toolbar (shared across list pages)
+   ============================================================ */
+.toolbar-card {
+  margin-bottom: 16px;
+}
+
+.toolbar-card .el-card__body {
+  padding: 14px 20px !important;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.search-group,
+.action-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ============================================================
+   Pagination Wrapper
+   ============================================================ */
+.pagination-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 768px) {
+  .hide-on-mobile { display: none !important; }
+  .el-card__body  { padding: 14px !important; }
+}
+
+@media (min-width: 769px) {
+  .show-on-mobile { display: none !important; }
+}

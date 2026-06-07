@@ -1,0 +1,4 @@
+{
+  "read": "doc.status == 'published'",
+  "write": false
+}

@@ -1,0 +1,10 @@
+{
+  "name": "init-admin",
+  "version": "1.0.0",
+  "description": "管理员初始化脚本（仅运行一次）",
+  "main": "init-admin.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "bcryptjs": "^2.4.3"
+  }
+}

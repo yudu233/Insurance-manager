@@ -1,0 +1,50 @@
+<!--
+  nav-bar 组件
+  Props:
+    title       String  — 居中标题（可选）
+    background  String  — 背景色，默认 transparent
+    color       String  — 标题/图标色，默认 #1a1a1a
+    showBack    Boolean — 是否显示左侧返回箭头，默认 false
+
+  Slots:
+    left    — 覆盖左侧区域（不传则按 showBack 显示）
+    center  — 覆盖中间区域（不传则显示 title）
+    right   — 右侧自定义内容（胶囊左侧）
+
+  使用方式：
+    页面需设置 "navigationStyle": "custom"
+    页面顶部用 <nav-bar> 占位，禁止给 page 加 padding-top
+-->
+<view
+  class="nav-bar-wrap"
+  style="background:{{background||'transparent'}};height:{{navBarHeight}}px;"
+>
+  <!-- 状态栏占位 -->
+  <view style="height:{{statusBarHeight}}px;"></view>
+
+  <!-- 内容行：左 / 中 / 右 -->
+  <view class="nav-bar-content" style="height:{{navContentHeight}}px;">
+
+    <!-- 左侧 -->
+    <view class="nav-bar-left" style="width:{{leftWidth}}px;" bindtap="onLeftTap">
+      <slot name="left">
+        <view wx:if="{{showBack}}" class="nav-back">
+          <view class="nav-back-arrow" style="border-color:{{color||'#1a1a1a'}};"></view>
+        </view>
+      </slot>
+    </view>
+
+    <!-- 中间 -->
+    <view class="nav-bar-center">
+      <slot name="center">
+        <text class="nav-bar-title" style="color:{{color||'#1a1a1a'}};">{{title}}</text>
+      </slot>
+    </view>
+
+    <!-- 右侧（胶囊左边留空，胶囊按钮本身由系统渲染） -->
+    <view class="nav-bar-right" style="width:{{rightWidth}}px;">
+      <slot name="right"></slot>
+    </view>
+
+  </view>
+</view>

@@ -1,0 +1,136 @@
+<!-- pages/privacy-popup/index.wxml · 方向C 半屏弹层版 -->
+<view class="page">
+
+  <!-- 背景：加载中状态 -->
+  <view class="splash">
+    <view class="splash-logo-wrap">
+      <view class="splash-logo-circle">
+        <text class="splash-logo-char">鱼</text>
+        <view class="splash-logo-dot"></view>
+      </view>
+    </view>
+    <text class="splash-name">正在加载老鱼保险</text>
+    <view class="splash-dots">
+      <view class="splash-dot dot-1"></view>
+      <view class="splash-dot dot-2"></view>
+      <view class="splash-dot dot-3"></view>
+    </view>
+  </view>
+
+  <!-- 半透渐变遮罩：让 sheet 视觉更突出 -->
+  <view class="scrim" wx:if="{{!showSuccess}}"></view>
+
+  <!-- ===== 主授权弹层（底部 sheet） ===== -->
+  <view class="sheet {{sheetReady ? 'sheet-up' : ''}}" wx:if="{{!showSuccess}}">
+
+    <!-- grabber 手柄 -->
+    <view class="grabber-wrap">
+      <view class="grabber"></view>
+    </view>
+
+    <!-- sheet 头：logo mark + 标题 -->
+    <view class="sheet-header">
+      <view class="logo-mark">
+        <text class="logo-char">鱼</text>
+        <view class="logo-accent"></view>
+      </view>
+      <view class="header-info">
+        <text class="header-title">老鱼保险授权登录</text>
+        <text class="header-desc">申请使用您的微信账户登录</text>
+      </view>
+    </view>
+    <view class="sheet-divider"></view>
+
+    <!-- 用户占位行 -->
+    <view class="user-row">
+      <view class="anon-avatar">
+        <view class="avatar-icon">
+          <view class="avatar-head"></view>
+          <view class="avatar-body"></view>
+        </view>
+      </view>
+      <view class="user-info">
+        <text class="user-name">微信用户 ****k2c9</text>
+        <text class="user-tip">授权后可使用完整功能</text>
+      </view>
+    </view>
+    <view class="sheet-divider"></view>
+
+    <!-- 权限申请列表 -->
+    <view class="perm-list">
+      <view class="perm-item">
+        <view class="perm-dot"></view>
+        <text class="perm-text">获取您的微信昵称、头像</text>
+      </view>
+      <view class="perm-sep"></view>
+      <view class="perm-item">
+        <view class="perm-dot"></view>
+        <text class="perm-text">获取您的手机号码</text>
+      </view>
+      <view class="perm-sep"></view>
+      <view class="perm-item">
+        <view class="perm-dot"></view>
+        <text class="perm-text">提供保险经纪服务</text>
+      </view>
+    </view>
+
+    <!-- 协议说明 chip -->
+    <view class="agreement-chip">
+      <view class="chip-line">
+        <text class="chip-prefix">授权即表示同意 </text><text wx:for="{{articleList}}" wx:key="_id" class="chip-link" bindtap="openDrawer" data-id="{{item._id}}" data-title="{{item.title}}">《{{item.title}}》</text>
+      </view>
+      <text class="chip-sub">我们将依法保护您的个人信息安全</text>
+    </view>
+
+    <!-- 按钮行 -->
+    <view class="btn-row">
+      <button class="btn-decline" bindtap="handleDecline">拒绝</button>
+      <button class="btn-agree {{loading ? 'btn-loading' : ''}}" bindtap="handleAgree" disabled="{{loading}}">
+        <view class="spinner" wx:if="{{loading}}"></view>
+        <text>{{loading ? '授权中…' : '允许授权'}}</text>
+      </button>
+    </view>
+
+  </view>
+
+  <!-- ===== 授权成功闪屏 ===== -->
+  <view class="success-flash {{successMounted ? 'success-flash-in' : ''}}" wx:if="{{showSuccess}}">
+    <view class="success-check {{successMounted ? 'check-pop' : ''}}">
+      <!-- SVG checkmark 路径 -->
+      <view class="check-svg">
+        <view class="check-line-1"></view>
+        <view class="check-line-2"></view>
+      </view>
+    </view>
+    <text class="success-text">授权成功 · 进入老鱼保险</text>
+  </view>
+
+  <!-- ===== 协议抽屉 ===== -->
+  <view class="drawer-mask {{drawerVisible ? 'drawer-mask-show' : ''}}" bindtap="closeDrawer"></view>
+  <view class="drawer {{drawerVisible ? 'drawer-open' : ''}}">
+
+    <view class="grabber-wrap">
+      <view class="grabber"></view>
+    </view>
+
+    <view class="drawer-head">
+      <view class="drawer-title-wrap">
+        <text class="drawer-title">{{drawerTitle}}</text>
+        <text class="drawer-date">{{drawerDate}}</text>
+      </view>
+      <view class="drawer-close" bindtap="closeDrawer">
+        <text class="drawer-close-icon">✕</text>
+      </view>
+    </view>
+
+    <scroll-view class="drawer-body" scroll-y enhanced show-scrollbar="{{false}}">
+      <view wx:if="{{drawerLoading}}" class="drawer-loading">
+        <view class="loading-ring"></view>
+      </view>
+      <rich-text wx:elif="{{drawerContent}}" nodes="{{drawerContent}}" class="drawer-rich"></rich-text>
+      <text wx:elif="{{drawerError}}" class="drawer-error">{{drawerError}}</text>
+    </scroll-view>
+
+  </view>
+
+</view>

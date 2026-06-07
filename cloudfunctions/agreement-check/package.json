@@ -1,0 +1,10 @@
+{
+  "name": "agreement-check",
+  "version": "1.0.0",
+  "description": "检查用户协议同意状态",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "jsonwebtoken": "^9.0.0"
+  }
+}

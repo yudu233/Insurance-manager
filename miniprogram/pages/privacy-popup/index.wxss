@@ -1,0 +1,451 @@
+/* pages/privacy-popup/index.wxss · 方向C 半屏弹层版 */
+
+/* ── 动画关键帧 ── */
+@keyframes sheetUp  { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes fadeIn   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop      { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes pulse    { 0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); } 40% { opacity: 1; transform: scale(1); } }
+@keyframes spin     { to { transform: rotate(360deg); } }
+@keyframes flashIn  { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── 页面容器 ── */
+.page {
+  width: 100%;
+  height: 100vh;
+  background: #EFECE5;
+  position: relative;
+  overflow: hidden;
+  font-family: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+}
+
+/* ══════════════════════════════════════
+   背景：加载画面（LoadingBackdrop）
+══════════════════════════════════════ */
+.splash {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28rpx;
+  padding-bottom: 480rpx; /* 给 sheet 留出视觉空间 */
+  box-sizing: border-box;
+}
+
+/* Logo Mark 圆圈 */
+.splash-logo-wrap {
+  opacity: 0.45;
+}
+
+.splash-logo-circle {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(17,17,17,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.splash-logo-char {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+  font-size: 56rpx;
+  font-weight: 600;
+  color: rgba(17,17,17,0.55);
+  line-height: 1;
+  margin-top: -4rpx;
+}
+
+.splash-logo-dot {
+  position: absolute;
+  top: 14rpx;
+  right: 14rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #1F6E5C;
+}
+
+/* 品牌名 */
+.splash-name {
+  font-size: 24rpx;
+  color: rgba(17,17,17,0.4);
+  letter-spacing: 6rpx;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+}
+
+/* 跳动点 */
+.splash-dots {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 8rpx;
+}
+
+.splash-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: rgba(17,17,17,0.4);
+  animation: pulse 1.2s infinite ease-in-out;
+}
+.dot-1 { animation-delay: 0s; }
+.dot-2 { animation-delay: 0.15s; }
+.dot-3 { animation-delay: 0.30s; }
+
+/* ══════════════════════════════════════
+   渐变遮罩（让 sheet 视觉更突出）
+══════════════════════════════════════ */
+.scrim {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.15) 60%);
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════
+   底部 Sheet（弹层主体）
+══════════════════════════════════════ */
+.sheet {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: #FFFFFF;
+  border-radius: 40rpx 40rpx 0 0;
+  padding: 0 48rpx calc(72rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -20rpx 80rpx rgba(0,0,0,0.10);
+  z-index: 10;
+  transform: translateY(100%);
+  will-change: transform;
+}
+
+.sheet-up {
+  animation: sheetUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* sheet 头部：logo mark + 标题 */
+.sheet-header {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding-bottom: 28rpx;
+}
+
+/* Logo Mark */
+.logo-mark {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  border: 3rpx solid #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.logo-char {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #111;
+  line-height: 1;
+  margin-top: -2rpx;
+}
+
+.logo-accent {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #1F6E5C;
+}
+
+.header-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.header-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #111;
+  letter-spacing: 2rpx;
+  line-height: 1.4;
+}
+
+.header-desc {
+  font-size: 22rpx;
+  color: #999;
+  letter-spacing: 0.5rpx;
+}
+
+/* 分割线 */
+.sheet-divider {
+  height: 1rpx;
+  background: #F0EDE6;
+  margin-left: -48rpx;
+  margin-right: -48rpx;
+}
+
+/* 用户占位行 */
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+  padding: 32rpx 0 28rpx;
+}
+
+/* 匿名头像（灰底剪影） */
+.anon-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: #E8EAEA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatar-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.avatar-head {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: #A8ADA8;
+  margin-bottom: 4rpx;
+}
+
+.avatar-body {
+  width: 56rpx;
+  height: 32rpx;
+  border-radius: 28rpx 28rpx 0 0;
+  background: #A8ADA8;
+}
+
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.user-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #111;
+  letter-spacing: 1rpx;
+}
+
+.user-tip {
+  font-size: 22rpx;
+  color: #999;
+  letter-spacing: 0.5rpx;
+}
+
+/* 权限列表 */
+.perm-list {
+  padding: 12rpx 0 8rpx;
+}
+
+.perm-item {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 26rpx 0;
+}
+
+.perm-sep {
+  height: 1rpx;
+  background: #F0EDE6;
+}
+
+.perm-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #1F6E5C;
+  flex-shrink: 0;
+}
+
+.perm-text {
+  font-size: 28rpx;
+  color: #111;
+  letter-spacing: 0.5rpx;
+  line-height: 1.5;
+}
+
+/* 协议 chip */
+.agreement-chip {
+  margin-top: 16rpx;
+  background: #F2F0EB;
+  border-radius: 20rpx;
+  padding: 24rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.chip-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.chip-prefix {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.chip-link {
+  font-size: 22rpx;
+  color: #111;
+  font-weight: 500;
+  border-bottom: 1rpx solid rgba(17,17,17,0.2);
+}
+
+.chip-sub {
+  font-size: 20rpx;
+  color: #bbb;
+  letter-spacing: 0.5rpx;
+  margin-top: 2rpx;
+}
+
+/* 按钮行 */
+.btn-row {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+
+.btn-decline {
+  flex: 1;
+  height: 96rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #F0EDE6;
+  background: transparent;
+  color: #111;
+  font-size: 30rpx;
+  font-family: inherit;
+  letter-spacing: 2rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-decline::after { border: none; }
+
+.btn-agree {
+  flex: 1.4;
+  height: 96rpx;
+  border-radius: 20rpx;
+  border: none;
+  background: #1F6E5C;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 500;
+  font-family: inherit;
+  letter-spacing: 2rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  transition: opacity 0.15s;
+}
+.btn-agree::after { border: none; }
+.btn-agree.btn-loading { opacity: 0.85; }
+
+/* 授权中 spinner */
+.spinner {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   授权成功闪屏
+══════════════════════════════════════ */
+.success-flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(250,247,242,0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32rpx;
+  z-index: 200;
+  opacity: 0;
+}
+
+.success-flash-in {
+  animation: flashIn 0.2s ease forwards;
+}
+
+.success-check {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: #1F6E5C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-pop {
+  animation: pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* SVG-like checkmark via CSS */
+.check-svg {
+  position: relative;
+  width: 52rpx;
+  height: 52rpx;
+}
+.check-line-1 {
+  position: absolute;
+  bottom: 16rpx;
+  left: 8rpx;
+  width: 20rpx;
+  height: 5rpx;
+  background: #fff;
+  border-radius: 3rpx;
+  transform-origin: right bottom;
+  transform: rotate(45deg);
+}
+.check-line-2 {
+  position: absolute;
+  bottom: 16rpx;
+  left: 16rpx;
+  width: 36rpx;
+  height: 5rpx;
+  background: #fff;
+  border-radius: 3rpx;
+  transform-origin: left bottom;
+  transform: rotate(-50deg);
+}
+
+.success-text {
+  font-size: 28rpx;
+  color: #111;
+  font-weight: 500;
+  letter-spacing: 4rpx;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+}
+
+/* 协议抽屉样式已提取至 app.wxss 全局共享 */

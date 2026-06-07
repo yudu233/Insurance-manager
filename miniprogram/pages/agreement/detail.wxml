@@ -1,0 +1,43 @@
+<!-- pages/agreement/detail.wxml - 协议详情页 -->
+<view class="detail-page">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 文章内容 -->
+  <block wx:elif="{{article}}">
+    <!-- 文章头部 -->
+    <view class="article-header">
+      <text class="article-title">{{article.title}}</text>
+      <view class="article-meta">
+        <text class="meta-item">更新于 {{updateTimeStr}}</text>
+        <text class="meta-divider">·</text>
+        <text class="meta-item">{{article.viewCount || 0}} 次阅读</text>
+      </view>
+    </view>
+
+    <!-- 封面图 -->
+    <image wx:if="{{article.coverImage}}"
+      class="cover-image"
+      src="{{article.coverImage}}"
+      mode="widthFix">
+    </image>
+
+    <!-- 富文本内容 -->
+    <view class="article-body">
+      <rich-text nodes="{{article.content}}"></rich-text>
+    </view>
+  </block>
+
+  <!-- 错误状态 -->
+  <view class="error-container" wx:elif="{{error}}">
+    <text class="error-icon">📭</text>
+    <text class="error-text">{{error}}</text>
+    <button class="btn-retry" bindtap="loadArticle">重新加载</button>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-bottom"></view>
+</view>
